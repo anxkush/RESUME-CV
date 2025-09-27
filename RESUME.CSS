@@ -1,0 +1,214 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap');
+
+body {
+	font-family: 'Montserrat', Arial, sans-serif;
+	background: #f4f6fb;
+	color: #222;
+	margin: 0;
+	padding: 0;
+}
+
+#resume-container {
+	max-width: 900px;
+	margin: 40px auto;
+	background: #fff;
+	box-shadow: 0 8px 32px rgba(60,60,120,0.12);
+	border-radius: 16px;
+	padding: 40px 32px 24px 32px;
+	transition: box-shadow 0.3s;
+	position: relative;
+}
+#resume-container:hover {
+	box-shadow: 0 16px 48px rgba(60,60,120,0.18);
+}
+
+#profile-pic {
+	position: absolute;
+	top: 32px;
+	left: 32px;
+	width: 90px;
+	height: 90px;
+	object-fit: cover;
+	border-radius: 50%;
+	border: 3px solid #4e6ef2;
+	box-shadow: 0 2px 8px rgba(60,60,120,0.10);
+	background: #fff;
+	z-index: 10;
+}
+
+#resume-header {
+	text-align: center;
+	margin-bottom: 32px;
+	animation: fadeInDown 1s;
+}
+#name {
+	font-size: 2.8rem;
+	font-weight: 700;
+	letter-spacing: 2px;
+	margin: 0;
+}
+#title {
+	font-size: 1.3rem;
+	color: #4e6ef2;
+	margin: 8px 0 0 0;
+	font-weight: 600;
+}
+#contact-info {
+	font-size: 1rem;
+	color: #666;
+	margin-top: 10px;
+}
+
+#resume-nav {
+	display: flex;
+	justify-content: center;
+	gap: 24px;
+	margin-bottom: 32px;
+}
+#resume-nav a {
+	color: #4e6ef2;
+	text-decoration: none;
+	font-weight: 600;
+	padding: 6px 14px;
+	border-radius: 6px;
+	transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+#resume-nav a:hover {
+	background: #e3eaff;
+	color: #1a2a6c;
+	transform: translateY(-2px) scale(1.08);
+}
+
+.resume-section {
+	margin-bottom: 32px;
+	background: #f9faff;
+	border-radius: 10px;
+	padding: 24px 20px;
+	box-shadow: 0 2px 8px rgba(60,60,120,0.06);
+	transition: box-shadow 0.3s, transform 0.3s;
+}
+.resume-section:hover {
+	box-shadow: 0 4px 16px rgba(60,60,120,0.10);
+	transform: translateY(-2px) scale(1.01);
+}
+
+.resume-section h2 {
+	color: #4e6ef2;
+	margin-top: 0;
+	font-size: 1.5rem;
+	letter-spacing: 1px;
+}
+
+#skills-list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px 24px;
+	list-style: none;
+	padding: 0;
+	margin: 0;
+}
+#skills-list li {
+	background: #e3eaff;
+	color: #1a2a6c;
+	padding: 6px 16px;
+	border-radius: 20px;
+	font-weight: 500;
+	transition: background 0.2s, color 0.2s;
+}
+#skills-list li:hover {
+	background: #4e6ef2;
+	color: #fff;
+}
+
+#job, #edu {
+	margin-bottom: 18px;
+}
+#job h3, #edu h3 {
+	margin: 0 0 4px 0;
+	font-size: 1.1rem;
+	font-weight: 600;
+}
+#job span {
+	color: #4e6ef2;
+	font-weight: 500;
+}
+#job-date {
+	font-size: 0.95rem;
+	color: #888;
+	margin-bottom: 6px;
+}
+
+#resume-footer {
+	text-align: center;
+	margin-top: 24px;
+}
+#print-btn {
+	background: #4e6ef2;
+	color: #fff;
+	border: none;
+	padding: 10px 28px;
+	border-radius: 8px;
+	font-size: 1.1rem;
+	font-weight: 600;
+	cursor: pointer;
+	box-shadow: 0 2px 8px rgba(60,60,120,0.10);
+	transition: background 0.2s, transform 0.2s;
+}
+#print-btn:hover {
+	background: #1a2a6c;
+	transform: scale(1.05);
+}
+
+@keyframes fadeInDown {
+	from { opacity: 0; transform: translateY(-30px); }
+	to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+	from { opacity: 0; }
+	to { opacity: 1; }
+}
+@keyframes slideInLeft {
+	from { opacity: 0; transform: translateX(-40px); }
+	to { opacity: 1; transform: translateX(0); }
+}
+@keyframes slideInRight {
+	from { opacity: 0; transform: translateX(40px); }
+	to { opacity: 1; transform: translateX(0); }
+}
+@keyframes slideInUp {
+	from { opacity: 0; transform: translateY(40px); }
+	to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in {
+	animation: fadeIn 1.2s;
+}
+.slide-in-left {
+	animation: slideInLeft 1.2s;
+}
+.slide-in-right {
+	animation: slideInRight 1.2s;
+}
+.slide-in-up {
+	animation: slideInUp 1.2s;
+}
+
+@media print {
+	body {
+		background: #fff;
+	}
+	#resume-container {
+		box-shadow: none;
+		margin: 0;
+		padding: 0 0 0 0;
+		border-radius: 0;
+	}
+	#resume-nav, #print-btn, #resume-footer {
+		display: none !important;
+	}
+	.resume-section {
+		background: #fff;
+		box-shadow: none;
+		padding: 16px 0;
+	}
+}
